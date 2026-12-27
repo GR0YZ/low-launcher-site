@@ -189,14 +189,14 @@ function notes(body) {
   }
   if (!count) {
     const link = document.createElement('a');
-    link.href = 'https://github.com/Groyz-soft/low-launcher/releases/latest';
+    link.href = 'https://github.com/GR0YZ/low-launcher/releases/latest';
     link.textContent = 'Открыть описание выпуска на GitHub ↗';
     fragment.append(link);
   }
   one('#wnBody').replaceChildren(fragment);
 }
 
-const repo = 'Groyz-soft/low-launcher';
+const repo = 'GR0YZ/low-launcher';
 const fallback = one('#wnVer').textContent;
 const key = 'low_release_' + fallback;
 function applyRelease(rel) {
