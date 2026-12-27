@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="motion.css?v=night1">
 <script>try{if(localStorage.getItem('low-still')==='1')document.documentElement.setAttribute('data-quiet','')}catch{}</script>
 <script defer src="night.js?v=night1"></script>
-<script defer src="main.js?v=3.0.0"></script>
+<script defer src="main.js?v=3.0.1"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -68,15 +68,15 @@
    <a href="#download">Что нового</a>
    <a href="#feedback">Помощь</a>
   </nav>
-  <a class="github" href="https://github.com/Groyz-soft/low-launcher" aria-label="LOW Launcher на GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg class="arrow"><use href="#up"/></svg></a>
+  <a class="github" href="https://github.com/GR0YZ/low-launcher" aria-label="LOW Launcher на GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg class="arrow"><use href="#up"/></svg></a>
   <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
  </div>
  <div class="intro">
   <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="images/crystal.png" width="224" height="224" alt=""></div></div>
   <h1 data-gloss="LOW LAUNCHER">LOW LAUNCHER</h1>
   <p>Бесплатный лаунчер <strong>на&nbsp;Rust</strong> для&nbsp;Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
-  <a class="button" id="dlBtn" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v3.0.0/LOW-Launcher-3.0.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
-  <div class="spec"><a href="#download" data-version>v3.0.0</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
+  <a class="button" id="dlBtn" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.0.1/LOW-Launcher-3.0.1-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+  <div class="spec"><a href="#download" data-version>v3.0.1</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
  </div>
  <a href="#features" class="scroll" aria-label="Посмотреть интерфейс"><svg viewBox="0 0 28 20"><path d="M3 3h4v3h4v3h6V6h4V3h4M7 12h4v3h6v-3h4"/></svg></a>
 </header>
@@ -112,17 +112,17 @@
  <section id="download" class="wrap release" aria-labelledby="releaseTitle">
   <div class="kicker"><b></b>Обновления</div>
   <div class="release-head">
-   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v3.0.0</span></h2>
+   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v3.0.1</span></h2>
    <p id="dlVersion">Windows 10/11 x64 · 5 МБ</p></div>
-   <a class="button" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v3.0.0/LOW-Launcher-3.0.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+   <a class="button" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.0.1/LOW-Launcher-3.0.1-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
   </div>
   <div id="whatsNew">
    <div id="wnBody"><ul>
-    <li>Теперь лаунчер работает без отдельного процесса Node.js. Установщик стал на 83% меньше.</li>
-    <li>Вход в аккаунт, установку загрузчиков, модпаки и резервное копирование перенесли на Rust.</li>
-    <li>Переходите с 2.3.0 сразу на 3.0.0. Сборки, настройки и зашифрованные сеансы сохранятся.</li>
+    <li>Лаунчер получает обновления с нового адреса проекта на GitHub — GR0YZ/low-launcher.</li>
+    <li>При экспорте старых профилей в ZIP исключили соседние сборки, общие папки игры и известные файлы аккаунтов.</li>
+    <li>Режим «Оффлайн» и вход через Ely.by сохранились. Вход через Microsoft сейчас недоступен.</li>
    </ul></div>
-   <a class="text-link" href="https://github.com/Groyz-soft/low-launcher/releases">Все выпуски на GitHub <svg><use href="#up"/></svg></a>
+   <a class="text-link" href="https://github.com/GR0YZ/low-launcher/releases">Все выпуски на GitHub <svg><use href="#up"/></svg></a>
   </div>
   <p class="notice">У установщика пока нет подписи издателя Windows, поэтому SmartScreen может показать предупреждение. Скачивай файл только из официального релиза LOW Launcher на GitHub.</p>
  </section>
@@ -138,7 +138,7 @@
   <div class="faq">
    <details><summary>Как запустить Minecraft в первый раз?</summary><p>Скачай установщик для Windows x64 и открой файл .exe. В лаунчере укажи ник или войди через Ely.by. Перейди в «Версии», выбери загрузчик и версию Minecraft, задай имя и нажми «Создать сборку». Вернись на вкладку «Играть».</p></details>
    <details><summary>Нужно ли устанавливать Rust или Java?</summary><p>Устанавливать Rust не нужно. На нём написано ядро LOW Launcher, которое проверяет файлы игры, устанавливает моды и создаёт копии миров. Для самой игры нужна Java. Лаунчер сам найдёт подходящую версию или скачает её для твоей сборки.</p></details>
-   <details><summary>Доступен ли вход через Microsoft?</summary><p>Пока ждём одобрения Mojang. Для серверов с проверкой лицензии нужна купленная Minecraft: Java Edition. По нику и через Ely.by можно играть в одиночном режиме и на серверах, которые поддерживают такой вход.</p></details>
+   <details><summary>Доступен ли вход через Microsoft?</summary><p>Вход через Microsoft в LOW Launcher сейчас недоступен. Для серверов с проверкой лицензии нужна купленная Minecraft: Java Edition. По нику и через Ely.by можно играть в одиночном режиме и на серверах, которые поддерживают такой вход.</p></details>
    <details><summary>Как включить скины Ely.by на сервере?</summary><p>Открой «Версии» и включи «Скины Ely.by» рядом с нужной сборкой. Эта экспериментальная настройка доступна для Fabric, Forge и NeoForge и действует только в выбранной сборке.</p></details>
    <details><summary>Как перенести сборку на другой ПК?</summary><p>На вкладке «Версии» нажми «Экспорт» рядом с нужной сборкой. Перенеси полученный ZIP на другой компьютер и выбери «Импортировать сборку из .zip» на той же вкладке.</p></details>
    <details><summary>Как работают обновления?</summary><p>Начиная с 2.2.0 можно закрыть уведомление и играть дальше. Лаунчер скачает обновление в фоне, проверит подпись и установит его при выходе. Чтобы установить сразу, нажми «Перезапустить».</p><p>Версии 2.0.1–2.1.1 ещё раз попросят подтвердить обновление. В 1.8.1 дождись загрузки, закрой лаунчер и снова открой его через ярлык. Потребуется войти заново. Если обновление не пришло, <a href="#download">скачай установщик</a>.</p></details>
@@ -150,8 +150,8 @@
 <footer class="wrap">
  <div class="bottom">
   <a class="wordmark" href="#top"><img src="favicon.svg" alt="" width="27" height="27">LOW LAUNCHER</a>
-  <a href="https://github.com/Groyz-soft/low-launcher">GitHub</a>
-  <a href="https://github.com/Groyz-soft/low-launcher/releases">Все версии</a>
+  <a href="https://github.com/GR0YZ/low-launcher">GitHub</a>
+  <a href="https://github.com/GR0YZ/low-launcher/releases">Все версии</a>
   <a href="#top">Наверх ↑</a>
  </div>
  <p>LOW Launcher — независимый проект. Он не связан с Mojang AB или Microsoft и не одобрен ими. Minecraft — товарный знак Mojang Synergies AB / Microsoft. Файлы игры загружаются с официальных серверов и не распространяются с лаунчером. Ely.by — независимый сервис учётных записей.</p>
