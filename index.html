@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="motion.css?v=night1">
 <script>try{if(localStorage.getItem('low-still')==='1')document.documentElement.setAttribute('data-quiet','')}catch{}</script>
 <script defer src="night.js?v=night1"></script>
-<script defer src="main.js?v=3.0.1"></script>
+<script defer src="main.js?v=3.1.0"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,8 +75,8 @@
   <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="images/crystal.png" width="224" height="224" alt=""></div></div>
   <h1 data-gloss="LOW LAUNCHER">LOW LAUNCHER</h1>
   <p>Бесплатный лаунчер <strong>на&nbsp;Rust</strong> для&nbsp;Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
-  <a class="button" id="dlBtn" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.0.1/LOW-Launcher-3.0.1-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
-  <div class="spec"><a href="#download" data-version>v3.0.1</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
+  <a class="button" id="dlBtn" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.1.0/LOW-Launcher-3.1.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+  <div class="spec"><a href="#download" data-version>v3.1.0</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
  </div>
  <a href="#features" class="scroll" aria-label="Посмотреть интерфейс"><svg viewBox="0 0 28 20"><path d="M3 3h4v3h4v3h6V6h4V3h4M7 12h4v3h6v-3h4"/></svg></a>
 </header>
@@ -105,22 +105,23 @@
   <dialog id="zoom" aria-label="Снимок интерфейса"><form method="dialog"><button aria-label="Закрыть" autofocus><svg><use href="#x"/></svg></button></form><div class="zoompan" tabindex="0" aria-label="Область просмотра"><img alt=""></div></dialog>
   <div class="extras">
    <article><img src="images/chest.svg" alt="" width="52" height="52"><h3>Копии миров</h3><p>Перед игрой лаунчер сохраняет изменённые миры. Можно вернуться к прежней копии.</p></article>
-   <article><img src="images/potion.svg" alt="" width="52" height="52"><h3>Подбор Java</h3><p>Лаунчер сам находит подходящую версию Java или скачивает её для сборки.</p></article>
+   <article><img src="images/potion.svg" alt="" width="52" height="52"><h3>Профили Java</h3><p>Оставь автоподбор или задай свои аргументы JVM для каждой сборки. Проверь их без запуска игры.</p></article>
    <article><img src="images/pick.svg" alt="" width="52" height="52"><h3>Проверка файлов</h3><p>Перед запуском лаунчер проверяет файлы игры и восстанавливает повреждённые.</p></article>
   </div>
  </section>
  <section id="download" class="wrap release" aria-labelledby="releaseTitle">
   <div class="kicker"><b></b>Обновления</div>
   <div class="release-head">
-   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v3.0.1</span></h2>
+   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v3.1.0</span></h2>
    <p id="dlVersion">Windows 10/11 x64 · 5 МБ</p></div>
-   <a class="button" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.0.1/LOW-Launcher-3.0.1-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+   <a class="button" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.1.0/LOW-Launcher-3.1.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
   </div>
   <div id="whatsNew">
    <div id="wnBody"><ul>
-    <li>Лаунчер получает обновления с нового адреса проекта на GitHub — GR0YZ/low-launcher.</li>
-    <li>При экспорте старых профилей в ZIP исключили соседние сборки, общие папки игры и известные файлы аккаунтов.</li>
-    <li>Режим «Оффлайн» и вход через Ely.by сохранились. Вход через Microsoft сейчас недоступен.</li>
+    <li>В настройках Java появились шесть профилей. Можно оставить автоподбор, выбрать готовый режим или указать свои аргументы JVM для отдельной сборки.</li>
+    <li>Кнопка «Проверить Java» проверяет параметры без запуска игры. Если аргументы конфликтуют, лаунчер покажет причину рядом с полем ввода.</li>
+    <li>Память можно менять ползунком и кнопками с шагом 256 МБ. Объём памяти и путь к Java остаются общими для всех сборок.</li>
+    <li>В настройках появились пиксельные панорамы и закреплённая панель с сохранением и отменой. Работает Ctrl+S.</li>
    </ul></div>
    <a class="text-link" href="https://github.com/GR0YZ/low-launcher/releases">Все выпуски на GitHub <svg><use href="#up"/></svg></a>
   </div>
@@ -142,7 +143,7 @@
    <details><summary>Как включить скины Ely.by на сервере?</summary><p>Открой «Версии» и включи «Скины Ely.by» рядом с нужной сборкой. Эта экспериментальная настройка доступна для Fabric, Forge и NeoForge и действует только в выбранной сборке.</p></details>
    <details><summary>Как перенести сборку на другой ПК?</summary><p>На вкладке «Версии» нажми «Экспорт» рядом с нужной сборкой. Перенеси полученный ZIP на другой компьютер и выбери «Импортировать сборку из .zip» на той же вкладке.</p></details>
    <details><summary>Как работают обновления?</summary><p>Начиная с 2.2.0 можно закрыть уведомление и играть дальше. Лаунчер скачает обновление в фоне, проверит подпись и установит его при выходе. Чтобы установить сразу, нажми «Перезапустить».</p><p>Версии 2.0.1–2.1.1 ещё раз попросят подтвердить обновление. В 1.8.1 дождись загрузки, закрой лаунчер и снова открой его через ярлык. Потребуется войти заново. Если обновление не пришло, <a href="#download">скачай установщик</a>.</p></details>
-   <details><summary>Что можно настроить для игры?</summary><p>В настройках можно выбрать Java вручную, изменить разрешение окна игры и выделить память по подсказке лаунчера. Если открыт Discord и разрешён показ активности, друзья смогут увидеть, во что ты играешь.</p></details>
+   <details><summary>Что можно настроить для игры?</summary><p>В разделе «Java и память» можно выбрать профиль для отдельной сборки и проверить свои аргументы JVM. Объём памяти и путь к Java общие для всех сборок. В разделе «Игра и окно» можно изменить разрешение. Если открыт Discord и разрешён показ активности, друзья смогут увидеть, во что ты играешь.</p></details>
    <details><summary>Что делать, если игра вылетает?</summary><p>Проверь подсказку лаунчера после вылета. Если недавно добавлял моды, проверь их совместимость с загрузчиком и версией Minecraft. В настройках можно включить консоль, найти ошибку и сохранить журнал.</p></details>
   </div>
  </section>
