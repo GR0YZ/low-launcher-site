@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>LOW Launcher — лаунчер на Rust для Minecraft с модами и сборками</title>
-<meta name="description" content="LOW Launcher — бесплатный лаунчер на Rust для Minecraft под Windows x64. Создавай сборки, ставь моды с Modrinth и входи через Ely.by с 2FA." />
+<meta name="description" content="Бесплатный лаунчер на Rust для Minecraft Java Edition на Windows 10 и 11 x64. Устанавливай моды с Modrinth, настраивай Java для каждой сборки и сохраняй копии миров." />
 <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<link rel="manifest" href="site.webmanifest?v=2">
+<link rel="manifest" href="site.webmanifest?v=3">
 <meta name="theme-color" content="#080d1e">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="LOW Launcher">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="LOW Launcher — лаунчер на Rust для Minecraft с модами и сборками">
-<meta property="og:description" content="LOW Launcher — бесплатный лаунчер на Rust для Minecraft под Windows x64. Создавай сборки, ставь моды с Modrinth и входи через Ely.by с 2FA.">
+<meta property="og:description" content="Бесплатный лаунчер на Rust для Minecraft Java Edition на Windows 10 и 11 x64. Устанавливай моды с Modrinth, настраивай Java для каждой сборки и сохраняй копии миров.">
 <meta property="og:url" content="https://www.lowlauncher.ru/">
 <meta property="og:image" content="https://www.lowlauncher.ru/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="canonical" href="https://www.lowlauncher.ru/">
 <link rel="preload" as="font" type="font/woff" href="fonts/monocraft-bold.woff" crossorigin>
-<link rel="stylesheet" href="main.css?v=night1">
+<link rel="stylesheet" href="main.css?v=311">
 <link rel="stylesheet" href="motion.css?v=night1">
 <script>try{if(localStorage.getItem('low-still')==='1')document.documentElement.setAttribute('data-quiet','')}catch{}</script>
 <script defer src="night.js?v=night1"></script>
@@ -47,6 +47,8 @@
  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5-10-5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
  <symbol id="mods" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v6h-5a3 3 0 0 0-6 0H3v-6a3 3 0 1 0 0-6z"/></symbol>
  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 5-4 3-7 3-5 0 3 7-3 7Z"/><path stroke-width="2.8" d="M6 12h.1M9 7h.1M15 7h.1M18 11h.1"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+ <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/></symbol>
  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></symbol>
@@ -74,7 +76,7 @@
  <div class="intro">
   <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="images/crystal.png" width="224" height="224" alt=""></div></div>
   <h1 data-gloss="LOW LAUNCHER">LOW LAUNCHER</h1>
-  <p>Бесплатный лаунчер <strong>на&nbsp;Rust</strong> для&nbsp;Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
+  <p>Бесплатный лаунчер <strong>на&nbsp;Rust</strong> для&nbsp;Minecraft Java&nbsp;Edition. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;сохраняй миры.</p>
   <a class="button" id="dlBtn" data-installer href="https://github.com/GR0YZ/low-launcher/releases/download/v3.1.1/LOW-Launcher-3.1.1-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
   <div class="spec"><a href="#download" data-version>v3.1.1</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
  </div>
@@ -86,26 +88,32 @@
   <h2 id="galleryTitle">Внутри лаунчера</h2>
   <div class="gallery">
    <div class="modes" role="group" aria-label="Разделы лаунчера">
-    <button class="mode active" aria-pressed="true" data-panel="play"><svg><use href="#play"/></svg><span>Запуск</span></button>
-    <p>Укажи ник или войди через Ely.by с поддержкой 2FA. Выбери сборку и нажми «Играть».</p>
-    <button class="mode" aria-pressed="false" data-panel="versions"><svg><use href="#layers"/></svg><span>Сборки</span></button>
-    <p>Vanilla, Fabric, Forge и NeoForge. Для каждой сборки — отдельная папка с мирами, модами и настройками.</p>
-    <button class="mode" aria-pressed="false" data-panel="mods"><svg><use href="#mods"/></svg><span>Моды</span></button>
-    <p>Ищи моды, шейдеры, ресурспаки и модпаки на Modrinth. Зависимости установятся автоматически. Обновляй моды по одному или все сразу.</p>
-    <button class="mode" aria-pressed="false" data-panel="customize"><svg><use href="#palette"/></svg><span>Темы</span></button>
-    <p>Выбери готовую тему или настрой свои цвета, свечение и пиксельный фон лаунчера.</p>
+    <button class="mode active" aria-pressed="true" data-panel="play"><svg aria-hidden="true"><use href="#play"/></svg><span>Запуск</span></button>
+    <p>Выбери сборку и нажми «Играть». Здесь же можно сменить аккаунт, проверить версию Minecraft и открыть папку со скриншотами.</p>
+    <button class="mode" aria-pressed="false" data-panel="versions"><svg aria-hidden="true"><use href="#layers"/></svg><span>Сборки</span></button>
+    <p>Создай сборку с Vanilla, Fabric, Forge или NeoForge. Для каждой есть своя папка с мирами, модами и настройками игры.</p>
+    <button class="mode" aria-pressed="false" data-panel="mods"><svg aria-hidden="true"><use href="#mods"/></svg><span>Моды</span></button>
+    <p>Ищи моды, шейдеры, ресурспаки и модпаки на Modrinth. Лаунчер установит обязательные зависимости. Моды можно обновить все сразу.</p>
+    <button class="mode" aria-pressed="false" data-panel="settings"><svg aria-hidden="true"><use href="#tune"/></svg><span>Java</span></button>
+    <p>Оставь автоподбор или выбери профиль для конкретной сборки. Свои аргументы JVM можно проверить без запуска Minecraft.</p>
+    <button class="mode" aria-pressed="false" data-panel="customize"><svg aria-hidden="true"><use href="#palette"/></svg><span>Темы</span></button>
+    <p>Выбери одну из шести тем или задай свои цвета. Звёзды и искры движутся на всех вкладках. Фон и подсветку можно отключить отдельно.</p>
+    <button class="mode" aria-pressed="false" data-panel="console"><svg aria-hidden="true"><use href="#terminal"/></svg><span>Консоль</span></button>
+    <p>Если игра вылетела, отфильтруй ошибки или найди строку по слову. Журнал можно скопировать или сохранить в файл.</p>
    </div>
    <div class="screens">
-    <a class="screen" href="images/play.webp" data-screen="play"><img alt="Выбор аккаунта и сборки на вкладке «Играть»" src="images/play.webp" width="1160" height="754"><svg aria-hidden="true"><use href="#expand"/></svg></a>
-    <a class="screen" href="images/versions.webp" data-screen="versions"><img alt="Создание сборки и список установленных версий" src="images/versions.webp" width="1160" height="754" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
-    <a class="screen" href="images/mods.webp" data-screen="mods"><img alt="Каталог модов Modrinth для выбранной сборки" src="images/mods.webp" width="1160" height="754" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
-    <a class="screen" href="images/customize.webp" data-screen="customize"><img alt="Настройки оформления с темой «Закат»" src="images/customize.webp" width="1160" height="754" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+    <a class="screen" href="images/play.webp?v=311" data-screen="play"><img alt="Выбор аккаунта и сборки на вкладке «Играть»" src="images/play.webp?v=311" width="1180" height="760"><span class="shot-caption"><span>LOW Launcher 3.1.1</span><strong><svg aria-hidden="true"><use href="#expand"/></svg>Увеличить</strong></span></a>
+    <a class="screen" href="images/versions.webp?v=311" data-screen="versions"><img alt="Создание сборки и импорт из ZIP на вкладке «Версии»" src="images/versions.webp?v=311" width="1180" height="760" loading="lazy"><span class="shot-caption"><span>LOW Launcher 3.1.1</span><strong><svg aria-hidden="true"><use href="#expand"/></svg>Увеличить</strong></span></a>
+    <a class="screen" href="images/mods.webp?v=311" data-screen="mods"><img alt="Моды с Modrinth для сборки на Fabric" src="images/mods.webp?v=311" width="1180" height="760" loading="lazy"><span class="shot-caption"><span>LOW Launcher 3.1.1</span><strong><svg aria-hidden="true"><use href="#expand"/></svg>Увеличить</strong></span></a>
+    <a class="screen" href="images/settings.webp?v=311" data-screen="settings"><img alt="Автоподбор профиля Java и настройка памяти для игры" src="images/settings.webp?v=311" width="1180" height="760" loading="lazy"><span class="shot-caption"><span>LOW Launcher 3.1.1</span><strong><svg aria-hidden="true"><use href="#expand"/></svg>Увеличить</strong></span></a>
+    <a class="screen" href="images/customize.webp?v=311" data-screen="customize"><img alt="Тема «Закат» и параметры анимированного фона" src="images/customize.webp?v=311" width="1180" height="760" loading="lazy"><span class="shot-caption"><span>LOW Launcher 3.1.1</span><strong><svg aria-hidden="true"><use href="#expand"/></svg>Увеличить</strong></span></a>
+    <a class="screen" href="images/console.webp?v=311" data-screen="console"><img alt="Журнал запуска с поиском и фильтрами сообщений" src="images/console.webp?v=311" width="1180" height="760" loading="lazy"><span class="shot-caption"><span>LOW Launcher 3.1.1</span><strong><svg aria-hidden="true"><use href="#expand"/></svg>Увеличить</strong></span></a>
    </div>
   </div>
   <dialog id="zoom" aria-label="Снимок интерфейса"><form method="dialog"><button aria-label="Закрыть" autofocus><svg><use href="#x"/></svg></button></form><div class="zoompan" tabindex="0" aria-label="Область просмотра"><img alt=""></div></dialog>
   <div class="extras">
-   <article><img src="images/chest.svg" alt="" width="52" height="52"><h3>Копии миров</h3><p>Перед игрой лаунчер сохраняет изменённые миры. Можно вернуться к прежней копии.</p></article>
-   <article><img src="images/potion.svg" alt="" width="52" height="52"><h3>Профили Java</h3><p>Оставь автоподбор или задай свои аргументы JVM для каждой сборки. Проверь их без запуска игры.</p></article>
+   <article><img src="images/chest.svg" alt="" width="52" height="52"><h3>Копии миров</h3><p>Лаунчер сохраняет изменённые миры перед игрой. В «Версиях» нажми «Миры», чтобы восстановить копию.</p></article>
+   <article><img src="images/potion.svg" alt="" width="52" height="52"><h3>Подбор памяти</h3><p>Лаунчер подскажет, сколько памяти выделить игре с учётом твоего ПК и выбранной сборки.</p></article>
    <article><img src="images/pick.svg" alt="" width="52" height="52"><h3>Проверка файлов</h3><p>Перед запуском лаунчер проверяет файлы игры и восстанавливает повреждённые.</p></article>
   </div>
  </section>
@@ -131,20 +139,21 @@
   <div class="contact">
    <div class="kicker"><b></b>Поддержка</div>
    <h2 id="helpTitle">Нужна помощь?</h2>
-   <p>Если игра не запускается, пришли версию лаунчера и текст ошибки. Не отправляй пароли и токены.</p>
+   <p>Если игра не запускается, укажи версии лаунчера и Minecraft, загрузчик и текст ошибки. Не отправляй пароли и токены.</p>
    <div class="address"><a href="mailto:lowlauncher.support@gmail.com">lowlauncher.support@gmail.com</a>
     <button type="button" id="copyMail" aria-label="Скопировать адрес" title="Скопировать адрес" hidden><svg><use href="#copy"/></svg></button><span role="status" id="copied"></span></div>
    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lowlauncher.support@gmail.com&amp;su=LOW%20Launcher" class="text-link">Написать в Gmail <svg><use href="#up"/></svg></a>
   </div>
   <div class="faq">
-   <details><summary>Как запустить Minecraft в первый раз?</summary><p>Скачай установщик для Windows x64 и открой файл .exe. В лаунчере укажи ник или войди через Ely.by. Перейди в «Версии», выбери загрузчик и версию Minecraft, задай имя и нажми «Создать сборку». Вернись на вкладку «Играть».</p></details>
+   <details><summary>Как запустить Minecraft в первый раз?</summary><p>Скачай установщик для Windows x64 и открой файл .exe. В лаунчере укажи ник или войди через Ely.by. Если включена двухфакторная защита, введи одноразовый код. Перейди в «Версии», выбери загрузчик и версию Minecraft, задай имя и нажми «Создать сборку». На вкладке «Играть» выбери созданную сборку и запусти игру.</p></details>
    <details><summary>Нужно ли устанавливать Rust или Java?</summary><p>Устанавливать Rust не нужно. На нём написано ядро LOW Launcher, которое проверяет файлы игры, устанавливает моды и создаёт копии миров. Для самой игры нужна Java. Лаунчер сам найдёт подходящую версию или скачает её для твоей сборки.</p></details>
    <details><summary>Доступен ли вход через Microsoft?</summary><p>Вход через Microsoft в LOW Launcher сейчас недоступен. Для серверов с проверкой лицензии нужна купленная Minecraft: Java Edition. По нику и через Ely.by можно играть в одиночном режиме и на серверах, которые поддерживают такой вход.</p></details>
    <details><summary>Как включить скины Ely.by на сервере?</summary><p>Открой «Версии» и включи «Скины Ely.by» рядом с нужной сборкой. Эта экспериментальная настройка доступна для Fabric, Forge и NeoForge и действует только в выбранной сборке.</p></details>
-   <details><summary>Как перенести сборку на другой ПК?</summary><p>На вкладке «Версии» нажми «Экспорт» рядом с нужной сборкой. Перенеси полученный ZIP на другой компьютер и выбери «Импортировать сборку из .zip» на той же вкладке.</p></details>
-   <details><summary>Как работают обновления?</summary><p>Начиная с 2.2.0 можно закрыть уведомление и играть дальше. Лаунчер скачает обновление в фоне, проверит подпись и установит его при выходе. Чтобы установить сразу, нажми «Перезапустить».</p><p>Версии 2.0.1–2.1.1 ещё раз попросят подтвердить обновление. В 1.8.1 дождись загрузки, закрой лаунчер и снова открой его через ярлык. Потребуется войти заново. Если обновление не пришло, <a href="#download">скачай установщик</a>.</p></details>
+   <details><summary>Как перенести сборку на другой ПК?</summary><p>На вкладке «Версии» нажми «Экспорт» рядом с нужной сборкой. Перенеси полученный ZIP на другой компьютер и выбери «Импорт из ZIP» на той же вкладке.</p></details>
+   <details><summary>Как работают обновления?</summary><p>Лаунчер скачает обновление в фоне, проверит подпись и установит его при выходе. Уведомление можно закрыть. Для установки сразу нажми «Перезапустить».</p><p>Чтобы проверить версию вручную, открой «Настройки» → «О лаунчере» → «Проверить обновления». Если обновление не пришло, <a href="#download">скачай установщик</a> и запусти его поверх текущей версии.</p></details>
    <details><summary>Что можно настроить для игры?</summary><p>В разделе «Java и память» можно выбрать профиль для отдельной сборки и проверить свои аргументы JVM. Объём памяти и путь к Java общие для всех сборок. В разделе «Игра и окно» можно изменить разрешение. Если открыт Discord и разрешён показ активности, друзья смогут увидеть, во что ты играешь.</p></details>
-   <details><summary>Что делать, если игра вылетает?</summary><p>Проверь подсказку лаунчера после вылета. Если недавно добавлял моды, проверь их совместимость с загрузчиком и версией Minecraft. В настройках можно включить консоль, найти ошибку и сохранить журнал.</p></details>
+   <details><summary>Где настроить резервные копии миров?</summary><p>В разделе «Настройки» → «Игра и окно» включи «Копировать миры перед запуском» и выбери, сколько копий хранить для каждого мира (от 1 до 30). Нажми «Сохранить». Для ручной копии открой «Версии» → «Миры» → «Сделать копию».</p></details>
+   <details><summary>Что делать, если игра вылетает?</summary><p>Проверь подсказку лаунчера после вылета. Если недавно добавлял моды, проверь их совместимость с загрузчиком и версией Minecraft. В разделе «Настройки» → «Игра и окно» включи вкладку «Консоль» и сохрани настройки. В консоли выбери «Ошибки» или воспользуйся поиском.</p></details>
   </div>
  </section>
 </main>

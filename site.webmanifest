@@ -1,7 +1,7 @@
 {
   "name": "LOW Launcher",
   "short_name": "LOW Launcher",
-  "description": "Лаунчер Minecraft с входом по нику и через Ely.by, менеджером модов и темами",
+  "description": "Бесплатный лаунчер на Rust для Minecraft Java Edition на Windows 10 и 11 x64. Устанавливай моды с Modrinth, настраивай Java для каждой сборки и сохраняй копии миров.",
   "lang": "ru",
   "start_url": "./",
   "display": "browser",
